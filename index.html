@@ -51,7 +51,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .facts svg{flex:none}
 .facts b{font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
-.scene{display:block;width:100%;height:auto;max-height:520px}
+.scene{display:block;width:auto;height:auto;max-width:100%;max-height:560px;justify-self:end;margin-bottom:-2px}
 .how .wrap>p{color:var(--soft);max-width:36em;margin-top:12px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px 28px}
@@ -130,7 +130,7 @@ fieldset{border:0;padding:0;margin:0}
 @keyframes glow{from{opacity:.5}to{opacity:.85}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 @media(max-width:900px){.sched .top,.faq .wrap{grid-template-columns:minmax(0,1fr)}.pend{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:0}.scene{max-height:340px;margin-top:-8px}.steps{grid-template-columns:minmax(0,1fr)}.join .wrap{grid-template-columns:minmax(0,1fr)}nav ul .hide{display:none}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:0}.scene{max-height:360px;justify-self:center}.steps{grid-template-columns:minmax(0,1fr)}.join .wrap{grid-template-columns:minmax(0,1fr)}nav ul .hide{display:none}}
 @media(max-width:600px){.faq dl{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:3.6em repeat(7,minmax(0,1fr));gap:4px}.grid .wk small{display:none}.d span{display:none}.pend{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(42px,12vw,56px)}}
 </style>
 </head>
@@ -162,28 +162,7 @@ fieldset{border:0;padding:0;margin:0}
         <a class="link" href="#how">See how it works</a>
       </div>
     </div>
-    <!-- Illustration stands in for a candid photo of a small group. To use a photo, replace this <svg> with <img class="scene" src="group.jpg" alt="..."> -->
-    <svg class="scene" viewBox="0 0 560 460" role="img" aria-label="Illustration of four people talking around a table with open books under a warm lamp">
-      <defs>
-        <radialGradient id="lg" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#f0c200" stop-opacity=".35"/><stop offset="1" stop-color="#f0c200" stop-opacity="0"/></radialGradient>
-        
-      </defs>
-      <path d="M280 0v46" stroke="var(--ink)" stroke-width="2"/>
-      <path d="M244 78q36-40 72 0z" fill="var(--ink)"/><path d="M244 78h72" stroke="#f0c200" stroke-width="3"/>
-      <ellipse class="lamp" cx="280" cy="250" rx="300" ry="230" fill="url(#lg)"/>
-      <rect x="0" y="300" width="560" height="160" fill="#0d0d0d"/>
-      <rect x="0" y="300" width="560" height="3" fill="#3a3a3a"/>
-      <g id="p1"><circle cx="110" cy="176" r="30" fill="#7a4a2e"/><path d="M80 170q30-40 62-6q-30-10-62 6z" fill="#1c140f"/><path d="M58 300q0-90 52-90t52 90z" fill="#3f9aa0"/><path d="M110 210l-10 24h20z" fill="#2f7a7f"/></g>
-      <g><circle cx="215" cy="160" r="28" fill="#e6b08a"/><path d="M186 160q4-40 46-30q10 14 10 26q-26-16-56 4z" fill="#8a4b22"/><path d="M168 300q0-100 47-100t47 100z" fill="#f0c200"/><path d="M215 200q-12 10-14 24h28q-2-14-14-24z" fill="#c99f00"/></g>
-      <g><circle cx="342" cy="166" r="28" fill="#b97c55"/><path d="M314 156q28-42 58 0q-14-8-30-8t-28 8z" fill="#2a1d15"/><path d="M294 300q0-96 48-96t48 96z" fill="#b8121f"/></g>
-      <g><circle cx="452" cy="178" r="30" fill="#f0c9a6"/><path d="M420 182q-6-48 36-46q32 4 30 46q-8-26-32-28q-22 2-34 28z" fill="#c9a25a"/><path d="M400 300q0-90 52-90t52 90z" fill="#97c21c"/></g>
-      <path d="M150 300q30-30 60-6" stroke="#3f9aa0" stroke-width="14" stroke-linecap="round" fill="none"/>
-      <path d="M396 300q-26-34-60-10" stroke="#97c21c" stroke-width="14" stroke-linecap="round" fill="none"/>
-      <g transform="translate(150 286)"><path d="M0 14l44-10l44 10l-44 6z" fill="#fff"/><path d="M44 4v16" stroke="#bbb"/><path d="M8 13l30-7M50 6l30 7" stroke="#ccc" stroke-width="1.2"/></g>
-      <g transform="translate(320 286)"><path d="M0 14l44-10l44 10l-44 6z" fill="#fff"/><path d="M44 4v16" stroke="#bbb"/><path d="M60 0v18" stroke="#c06a10" stroke-width="3"/></g>
-      <rect x="258" y="284" width="20" height="18" rx="3" fill="#fff"/><path d="M278 288q8 0 8 6t-8 6" stroke="#fff" stroke-width="3" fill="none"/>
-      <path d="M266 278q-4-8 2-14M272 278q-4-8 2-14" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>
-    </svg>
+    <img class="scene" src="tree.png" width="604" height="1157" alt="A black tree with five coloured leaves, from the cover of The Purpose Driven Life">
   </div>
 </header>
 
