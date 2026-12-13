@@ -257,7 +257,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 <footer class="band">
   <div class="wrap">
     <p><b>Purpose Discovery Challenge</b></p>
-    <p>Questions? Write to the study inbox: <b class="mail">address coming soon</b></p>
+    <p>Questions? Write to the study inbox: <b class="mail"><a href="mailto:hello@purposechallenge.net">hello@purposechallenge.net</a></b></p>
   </div>
 </footer>
 
@@ -316,7 +316,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
       <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--tint)"/><path d="M17 29l7 7l15-16" stroke="var(--teal)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2 tabindex="-1" id="donetitle">You’re in, <span id="who"></span></h2>
       <p>Watch your inbox for a confirmation with how to get the book, what to expect at the kickoff on Sunday, January 10, 2027, and, if you opted in, how your first accountability partner pairing will arrive.</p>
-      <p>Questions? Write to the study inbox: <b class="mail">address coming soon</b></p>
+      <p>Questions? Write to the study inbox: <b class="mail"><a href="mailto:hello@purposechallenge.net">hello@purposechallenge.net</a></b></p>
       <p class="prev" id="prevnote" hidden>Preview: no registration service is connected yet, so this entry was not sent anywhere.</p>
       <p style="margin-top:20px"><button class="btn" type="button" data-close>Done</button></p>
     </div>
@@ -326,8 +326,8 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 <script>
 {
   // Organizer settings: fill these in before publicity.
-  const CONTACT_EMAIL = "";   // official study inbox, e.g. study@yourdomain.org
-  const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycby4rhi5fPEyjqF3SymABka4lqz4JnOzirGP75dvKXdcZjPPhL9CfwVQBKbEzUm8oxU4/exec";   // URL that accepts a JSON POST (Formspree, Google Apps Script, your app)
+  const CONTACT_EMAIL = "hello@purposechallenge.net";   // official study inbox, e.g. study@yourdomain.org
+  const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbx1GC-iJsMdNTcROdia-rZMCH0xXaG4R498jYGM2IYeJkOuH8Q77_CfkveBOdvpzfgf/exec";   // URL that accepts a JSON POST (Formspree, Google Apps Script, your app)
 
   if (CONTACT_EMAIL) for (const m of document.querySelectorAll(".mail")) {
     const a = document.createElement("a"); a.href = "mailto:" + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL; m.replaceChildren(a);
