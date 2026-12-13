@@ -303,7 +303,7 @@ fieldset{border:0;padding:0;margin:0}
 {
   // Organizer settings: fill these in before publicity.
   const CONTACT_EMAIL = "";   // official study inbox, e.g. study@yourdomain.org
-  const FORM_ENDPOINT = "";   // URL that accepts a JSON POST (Formspree, Google Apps Script, your app)
+  const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycby4rhi5fPEyjqF3SymABka4lqz4JnOzirGP75dvKXdcZjPPhL9CfwVQBKbEzUm8oxU4/exec";   // URL that accepts a JSON POST (Formspree, Google Apps Script, your app)
 
   if (CONTACT_EMAIL) for (const m of document.querySelectorAll(".mail")) {
     const a = document.createElement("a"); a.href = "mailto:" + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL; m.replaceChildren(a);
@@ -377,7 +377,7 @@ fieldset{border:0;padding:0;margin:0}
     if (!preview) {
       send.disabled = true; send.textContent = "Sending…";
       try {
-        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ name, email, sunday, partner: pair, share_with_partner: share, partner_contact: share ? contact : "", submitted: new Date().toString() }) });
+        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name, email, sunday, partner: pair, share_with_partner: share, partner_contact: share ? contact : "", submitted: new Date().toString() }) });
         if (!r.ok) throw new Error(r.status);
       } catch (err) {
         send.disabled = false; send.textContent = "Join the challenge";
