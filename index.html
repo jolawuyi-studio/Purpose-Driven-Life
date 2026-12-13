@@ -116,7 +116,7 @@ dialog::backdrop{background:#0d0d0dbf}
 .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);font-size:26px;cursor:pointer}
 form{display:grid;gap:18px;margin-top:22px}
 label,legend{font-weight:600;font-size:15px}
-input[type=text],input[type=email]{display:block;width:100%;margin-top:6px;font:16px Figtree,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+input[type=text],input[type=email],select{display:block;width:100%;margin-top:6px;font:16px Figtree,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
 input[aria-invalid=true]{border-color:var(--red)}
 .err{color:var(--red);font-size:14px;font-weight:500;margin-top:4px;min-height:0}
 fieldset{border:0;padding:0;margin:0}
@@ -125,6 +125,8 @@ fieldset{border:0;padding:0;margin:0}
 .opt:has(input:checked){border-color:var(--slate);background:var(--tint)}
 .opt:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#heardother[hidden]{display:none}
+select{appearance:auto}
 .hint{font-size:14px;color:var(--soft);margin:4px 0 2px;line-height:1.5}
 #pairmore{display:grid;gap:12px;margin-top:4px}
 #pairmore[hidden]{display:none}
@@ -284,6 +286,20 @@ fieldset{border:0;padding:0;margin:0}
             <div><label for="contact">What contact detail can we share with your assigned partners?</label><input type="text" id="contact" name="contact" maxlength="120" placeholder="Email, phone, or messaging app"><div class="err" id="contact-err"></div></div>
           </div>
         </fieldset>
+        <div>
+          <label for="heard">How did you hear about the Purpose Discovery Challenge? <span class="hint">(optional)</span></label>
+          <select id="heard" name="heard">
+            <option value="">Choose one</option>
+            <option>Friend or classmate</option>
+            <option>Campus flyer or poster</option>
+            <option>Student group or campus event</option>
+            <option>Church or campus ministry</option>
+            <option>Social media</option>
+            <option>Email or newsletter</option>
+            <option>Other</option>
+          </select>
+          <div id="heardother" hidden style="margin-top:10px"><label for="heardtext" class="hint">Where did you hear about it?</label><input type="text" id="heardtext" name="heardtext" maxlength="80"></div>
+        </div>
         <p class="note">We use your details only for study updates. If you opt in to partner check-ins, only your assigned partner receives your preferred name and the contact detail you chose; the full list stays with organizers. To stop check-ins or ask for a different partner, write privately to the study inbox. Your partner won’t be told why.</p>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="btn" type="submit" id="send">Join the challenge</button>
@@ -340,7 +356,7 @@ fieldset{border:0;padding:0;margin:0}
   const open = () => { if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", ""); document.getElementById("name").focus(); };
   const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); };
   for (const b of document.querySelectorAll("[data-open]")) b.addEventListener("click", () => {
-    if (!doneview.hidden) { doneview.hidden = true; formview.hidden = false; f.reset(); pairmore.hidden = true; }
+    if (!doneview.hidden) { doneview.hidden = true; formview.hidden = false; f.reset(); pairmore.hidden = true; heardOther.hidden = true; }
     open();
   });
   for (const b of document.querySelectorAll("[data-close]")) b.addEventListener("click", close);
@@ -352,6 +368,9 @@ fieldset{border:0;padding:0;margin:0}
     if (pairBox.checked && !document.getElementById("contact").value) document.getElementById("contact").value = document.getElementById("email").value.trim();
     if (!pairBox.checked) { setErr("share", ""); setErr("contact", ""); }
   });
+
+  const heardSel = document.getElementById("heard"), heardOther = document.getElementById("heardother");
+  heardSel.addEventListener("change", () => { heardOther.hidden = heardSel.value !== "Other"; });
 
   const setErr = (id, msg) => {
     document.getElementById(id + "-err").textContent = msg;
@@ -379,7 +398,7 @@ fieldset{border:0;padding:0;margin:0}
     if (!preview) {
       send.disabled = true; send.textContent = "Sending…";
       try {
-        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name, email, sunday, partner: pair, share_with_partner: share, partner_contact: share ? contact : "", website: document.getElementById("website").value, submitted: new Date().toString() }) });
+        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name, email, sunday, partner: pair, share_with_partner: share, partner_contact: share ? contact : "", heard: heardSel.value, heard_other: heardSel.value === "Other" ? document.getElementById("heardtext").value.trim() : "", website: document.getElementById("website").value, submitted: new Date().toString() }) });
         if (!r.ok) throw new Error(r.status);
         const j = await r.json().catch(() => ({}));
         if (j.ok === false) throw new Error(j.error || "rejected");
