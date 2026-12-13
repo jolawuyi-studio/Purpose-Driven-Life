@@ -124,6 +124,7 @@ fieldset{border:0;padding:0;margin:0}
 .opt input{width:20px;height:20px;accent-color:var(--slate);flex:none;margin:0}
 .opt:has(input:checked){border-color:var(--slate);background:var(--tint)}
 .opt:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .hint{font-size:14px;color:var(--soft);margin:4px 0 2px;line-height:1.5}
 #pairmore{display:grid;gap:12px;margin-top:4px}
 #pairmore[hidden]{display:none}
@@ -264,8 +265,8 @@ fieldset{border:0;padding:0;margin:0}
       <h2 id="regtitle">Join the challenge</h2>
       <p>40&nbsp;+&nbsp;2 days · Kickoff Sunday, January 10, 2027</p>
       <form id="f" novalidate>
-        <div><label for="name">Preferred name</label><input type="text" id="name" name="name" autocomplete="given-name" required><div class="err" id="name-err"></div></div>
-        <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required><div class="err" id="email-err"></div></div>
+        <div><label for="name">Preferred name</label><input type="text" id="name" name="name" autocomplete="given-name" maxlength="60" required><div class="err" id="name-err"></div></div>
+        <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" maxlength="120" required><div class="err" id="email-err"></div></div>
         <fieldset>
           <legend>Can you join the Sunday gatherings?</legend>
           <label class="opt"><input type="radio" name="sunday" id="sun-most" value="Most Sundays"><span>Yes, most Sundays</span></label>
@@ -280,10 +281,11 @@ fieldset{border:0;padding:0;margin:0}
           <div id="pairmore" hidden>
             <label class="opt"><input type="checkbox" id="share" name="share"><span>I give permission to share my preferred name and the contact detail below with my assigned partner only</span></label>
             <div class="err" id="share-err"></div>
-            <div><label for="contact">What contact detail can we share with your assigned partners?</label><input type="text" id="contact" name="contact" placeholder="Email, phone, or messaging app"><div class="err" id="contact-err"></div></div>
+            <div><label for="contact">What contact detail can we share with your assigned partners?</label><input type="text" id="contact" name="contact" maxlength="120" placeholder="Email, phone, or messaging app"><div class="err" id="contact-err"></div></div>
           </div>
         </fieldset>
         <p class="note">We use your details only for study updates. If you opt in to partner check-ins, only your assigned partner receives your preferred name and the contact detail you chose; the full list stays with organizers. To stop check-ins or ask for a different partner, write privately to the study inbox. Your partner won’t be told why.</p>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="btn" type="submit" id="send">Join the challenge</button>
         <div class="err" id="send-err" role="alert"></div>
       </form>
@@ -377,8 +379,10 @@ fieldset{border:0;padding:0;margin:0}
     if (!preview) {
       send.disabled = true; send.textContent = "Sending…";
       try {
-        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name, email, sunday, partner: pair, share_with_partner: share, partner_contact: share ? contact : "", submitted: new Date().toString() }) });
+        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name, email, sunday, partner: pair, share_with_partner: share, partner_contact: share ? contact : "", website: document.getElementById("website").value, submitted: new Date().toString() }) });
         if (!r.ok) throw new Error(r.status);
+        const j = await r.json().catch(() => ({}));
+        if (j.ok === false) throw new Error(j.error || "rejected");
       } catch (err) {
         send.disabled = false; send.textContent = "Join the challenge";
         document.getElementById("send-err").textContent = "Something went wrong and your sign-up wasn’t sent. Please try again, or write to the study inbox.";
