@@ -124,6 +124,9 @@ fieldset{border:0;padding:0;margin:0}
 .opt input{width:20px;height:20px;accent-color:var(--slate);flex:none;margin:0}
 .opt:has(input:checked){border-color:var(--slate);background:var(--tint)}
 .opt:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.hint{font-size:14px;color:var(--soft);margin:4px 0 2px;line-height:1.5}
+#pairmore{display:grid;gap:12px;margin-top:4px}
+#pairmore[hidden]{display:none}
 .note{font-size:14px;color:var(--soft);background:var(--card);border-radius:12px;padding:12px 14px;line-height:1.5}
 .done svg{margin-bottom:12px}
 .done p{color:var(--soft);margin-top:10px}
@@ -180,13 +183,13 @@ fieldset{border:0;padding:0;margin:0}
       </article>
       <article class="step">
         <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--tint)"/><circle cx="21" cy="22" r="6" fill="var(--ink)"/><circle cx="35" cy="22" r="6" fill="var(--teal)"/><path d="M10 42q0-12 11-12t11 12z" fill="var(--ink)"/><path d="M24 42q0-12 11-12t11 12z" fill="var(--teal)"/></svg>
-        <h3>Check in with a partner</h3>
-        <p>You’ll be randomly paired with a different participant each week to encourage each other and stay on track, with a quick check-in midweek and again before Sunday.</p>
+        <h3>Weekly partner check-ins (optional)</h3>
+        <p>If you opt in, we’ll pair you with a different participant each week for a brief check-in. You can keep it simple: “How’s the reading going?” or “What stood out to you?” Your reflections are yours to share if you choose. We’ll share your preferred name and chosen contact detail only with your assigned partner, with your permission. You can skip partner check-ins and still take part in the study.</p>
       </article>
       <article class="step">
         <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--tint)"/><rect x="12" y="32" width="32" height="5" rx="2.5" fill="var(--ink)"/><circle cx="18" cy="22" r="4.5" fill="var(--ink)"/><circle cx="28" cy="20" r="4.5" fill="var(--amber)"/><circle cx="38" cy="22" r="4.5" fill="var(--ink)"/><path d="M12 32q0-6 6-6t6 6M32 32q0-6 6-6t6 6" fill="var(--ink)"/><path d="M22 32q0-7 6-7t6 7" fill="var(--amber)"/></svg>
         <h3>Gather on Sundays (Virtual meeting)</h3>
-        <p>Meet for about an hour to share reflections, discuss the reading, and talk about how to put it into practice. Each meeting ends with a takeaway and next week’s partners.</p>
+        <p>Meet for about an hour to share reflections, discuss the reading, and talk about how to put it into practice. Each meeting ends with a takeaway for the week ahead.</p>
       </article>
     </div>
   </div>
@@ -198,16 +201,16 @@ fieldset{border:0;padding:0;margin:0}
       <div>
         <h2>The 40&nbsp;+&nbsp;2 day schedule</h2>
         <ul class="dates">
-          <li><div class="when">Jan<big>10</big></div><div><h3>Kickoff</h3><p>Sunday, January 10, 2027 · Introductions and your first partner assignment, on Zoom.</p></div></li>
-          <li><div class="when">Jan 11 –<big>Feb 19</big></div><div><h3>Daily reading</h3><p>One chapter a day for 40 days, checking in with a new accountability partner each week.</p></div></li>
-          <li><div class="when">Jan 17 –<big>Feb 14</big></div><div><h3>Sunday discussions</h3><p>Every Sunday on Zoom · Reflect on the week’s reading together and meet your next partner.</p></div></li>
+          <li><div class="when">Jan<big>10</big></div><div><h3>Kickoff</h3><p>Sunday, January 10, 2027 · Introductions, and first partner pairings for those who opted in, on Zoom.</p></div></li>
+          <li><div class="when">Jan 11 –<big>Feb 19</big></div><div><h3>Daily reading</h3><p>One chapter a day for 40 days, with an optional check-in partner each week.</p></div></li>
+          <li><div class="when">Jan 17 –<big>Feb 14</big></div><div><h3>Sunday discussions</h3><p>Every Sunday on Zoom · Reflect on the week’s reading together.</p></div></li>
           <li><div class="when">Feb<big>20</big></div><div><h3>Reflection day</h3><p>Day 41 · Saturday · Look back over your notes and prepare what you’ll share.</p></div></li>
           <li><div class="when">Feb<big>21</big></div><div><h3>Closing gathering</h3><p>Day 42 · Sunday · Share takeaways and name one commitment to carry forward.</p></div></li>
         </ul>
       </div>
       <div class="card" aria-labelledby="gridtitle">
         <h3 id="gridtitle">Your 40&nbsp;+&nbsp;2 day reading card</h3>
-        <p>Each row is one week with one partner. Days 1–40 are reading days, day 41 is for reflection, and day 42 is the closing gathering.</p>
+        <p>Each row is one week. Days 1–40 are reading days, day 41 is for reflection, and day 42 is the closing gathering.</p>
         <div class="grid" id="grid" role="table" aria-label="40 + 2 day reading calendar"></div>
         <div class="legend"><span><i></i>Reading day</span><span><i class="g"></i>Sunday gathering</span><span><i class="r"></i>Reflection day</span></div>
       </div>
@@ -225,7 +228,7 @@ fieldset{border:0;padding:0;margin:0}
   <div class="wrap">
     <div>
       <h2>Ready for the 40&nbsp;+&nbsp;2 days?</h2>
-      <p>Joining takes a minute: your preferred name, email, and whether you can make Sundays. You’ll get a confirmation with book details and what to expect at kickoff.</p>
+      <p>Joining takes a minute: your preferred name, email, whether you can make Sundays, and whether you’d like a weekly partner. You’ll get a confirmation with book details and what to expect at kickoff.</p>
     </div>
     <div class="side">
       <button class="btn lt" type="button" data-open>Join the challenge</button>
@@ -239,8 +242,9 @@ fieldset{border:0;padding:0;margin:0}
     <h2>Good to know</h2>
     <dl>
       <div><dt>Is this a Christian study?</dt><dd>Yes. We read a Christian book and the Scripture it references, and Sunday gatherings open with prayer. Everyone curious about faith and purpose is welcome.</dd></div>
-      <div><dt>How much time does it take?</dt><dd>One short chapter a day, two brief partner check-ins a week, and about an hour on Sundays.</dd></div>
-      <div><dt>What if I fall behind?</dt><dd>That’s what partners are for. Catch up together and keep coming on Sundays.</dd></div>
+      <div><dt>How much time does it take?</dt><dd>One short chapter a day and about an hour on Sundays, plus a brief weekly partner check-in if you opt in.</dd></div>
+      <div><dt>What if I fall behind?</dt><dd>Catch up at your own pace and keep coming on Sundays. If you opted in, your partner can help you get back on track.</dd></div>
+      <div><dt>Do I need a partner?</dt><dd>No. Partner check-ins are optional, and you can still take part in the whole study without one. You can opt out or ask for a different partner anytime by writing privately to the study inbox.</dd></div>
       <div><dt>Do I have to share in the group?</dt><dd>No. Your reflections are private, and you choose what to share at gatherings.</dd></div>
     </dl>
   </div>
@@ -269,7 +273,17 @@ fieldset{border:0;padding:0;margin:0}
           <label class="opt"><input type="radio" name="sunday" id="sun-unsure" value="Not sure yet"><span>Not sure yet</span></label>
           <div class="err" id="sunday-err"></div>
         </fieldset>
-        <p class="note">We use your contact details only for study updates and to coordinate your weekly partner. Your partner receives your preferred name and contact; the full roster stays with organizers. You can update or withdraw anytime by writing to the study inbox.</p>
+        <fieldset>
+          <legend>Weekly partner check-ins (optional)</legend>
+          <p class="hint">A different participant each week for a brief check-in. You can skip this and still take part in the study.</p>
+          <label class="opt"><input type="checkbox" id="pair" name="pair"><span>Yes, pair me with a partner each week</span></label>
+          <div id="pairmore" hidden>
+            <label class="opt"><input type="checkbox" id="share" name="share"><span>I give permission to share my preferred name and the contact detail below with my assigned partner only</span></label>
+            <div class="err" id="share-err"></div>
+            <div><label for="contact">Contact detail for my partner</label><input type="text" id="contact" name="contact" placeholder="Email, phone, or messaging app"><div class="err" id="contact-err"></div></div>
+          </div>
+        </fieldset>
+        <p class="note">We use your details only for study updates. If you opt in to partner check-ins, only your assigned partner receives your preferred name and the contact detail you chose; the full list stays with organizers. To stop check-ins or ask for a different partner, write privately to the study inbox. Your partner won’t be told why.</p>
         <button class="btn" type="submit" id="send">Join the challenge</button>
         <div class="err" id="send-err" role="alert"></div>
       </form>
@@ -277,7 +291,7 @@ fieldset{border:0;padding:0;margin:0}
     <div id="doneview" class="done" hidden>
       <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--tint)"/><path d="M17 29l7 7l15-16" stroke="var(--teal)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2 tabindex="-1" id="donetitle">You’re in, <span id="who"></span></h2>
-      <p>Watch your inbox for a confirmation with how to get the book, what to expect at the kickoff on Sunday, January 10, 2027, and how your first partner assignment will arrive.</p>
+      <p>Watch your inbox for a confirmation with how to get the book, what to expect at the kickoff on Sunday, January 10, 2027, and, if you opted in, how your first partner pairing will arrive.</p>
       <p>Questions? Write to the study inbox: <b class="mail">address coming soon</b></p>
       <p class="prev" id="prevnote" hidden>Preview: no registration service is connected yet, so this entry was not sent anywhere.</p>
       <p style="margin-top:20px"><button class="btn" type="button" data-close>Done</button></p>
@@ -303,7 +317,7 @@ fieldset{border:0;padding:0;margin:0}
   let html = '<div role="row" style="display:contents"><div></div>' + ["M","T","W","T","F","S","S"].map(d => `<div class="h" role="columnheader">${d}</div>`).join("") + "</div>";
   for (let w = 0; w < 6; w++) {
     const first = w * 7 + 1, last = Math.min(w * 7 + 7, 40);
-    html += `<div role="row" style="display:contents"><div class="wk" role="rowheader">Week ${w + 1}<small>Partner ${w + 1}</small></div>`;
+    html += `<div role="row" style="display:contents"><div class="wk" role="rowheader">Week ${w + 1}</div>`;
     for (let i = 0; i < 7; i++) {
       const n = w * 7 + i + 1;
       const dt = new Date(start); dt.setDate(start.getDate() + n - 1);
@@ -324,11 +338,18 @@ fieldset{border:0;padding:0;margin:0}
   const open = () => { if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", ""); document.getElementById("name").focus(); };
   const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); };
   for (const b of document.querySelectorAll("[data-open]")) b.addEventListener("click", () => {
-    if (!doneview.hidden) { doneview.hidden = true; formview.hidden = false; f.reset(); }
+    if (!doneview.hidden) { doneview.hidden = true; formview.hidden = false; f.reset(); pairmore.hidden = true; }
     open();
   });
   for (const b of document.querySelectorAll("[data-close]")) b.addEventListener("click", close);
   dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+
+  const pairBox = document.getElementById("pair"), pairmore = document.getElementById("pairmore");
+  pairBox.addEventListener("change", () => {
+    pairmore.hidden = !pairBox.checked;
+    if (pairBox.checked && !document.getElementById("contact").value) document.getElementById("contact").value = document.getElementById("email").value.trim();
+    if (!pairBox.checked) { setErr("share", ""); setErr("contact", ""); }
+  });
 
   const setErr = (id, msg) => {
     document.getElementById(id + "-err").textContent = msg;
@@ -343,8 +364,12 @@ fieldset{border:0;padding:0;margin:0}
     setErr("name", name ? "" : "Please add the name you’d like us to use.");
     setErr("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Please enter a valid email address.");
     setErr("sunday", sunday ? "" : "Please choose one option.");
+    const pair = pairBox.checked, share = pair && document.getElementById("share").checked;
+    const contact = pair ? document.getElementById("contact").value.trim() : "";
+    setErr("share", !pair || share ? "" : "To be paired, please give permission to share your name and contact with your partner, or untick partner check-ins.");
+    setErr("contact", !pair || contact ? "" : "Please add a contact detail your partner can use.");
     document.getElementById("send-err").textContent = "";
-    if (!name || !sunday || document.getElementById("email").getAttribute("aria-invalid") === "true") {
+    if (f.querySelector('[aria-invalid="true"]')) {
       f.querySelector('[aria-invalid="true"]')?.focus(); return;
     }
     const send = document.getElementById("send");
@@ -352,7 +377,7 @@ fieldset{border:0;padding:0;margin:0}
     if (!preview) {
       send.disabled = true; send.textContent = "Sending…";
       try {
-        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ name, email, sunday, submitted: new Date().toString() }) });
+        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ name, email, sunday, partner: pair, share_with_partner: share, partner_contact: share ? contact : "", submitted: new Date().toString() }) });
         if (!r.ok) throw new Error(r.status);
       } catch (err) {
         send.disabled = false; send.textContent = "Join the challenge";
