@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, hushed and clear: an invitation to a reading group, in the book's own colours
-   IDEA the book cover: crisp white page, black ground at the base, slate title, a few coloured leaves among the black
-   PICTURE a photo of the book standing on the black band; below, the 40 + 2 day reading card
+/* VOICE an invitation to a group challenge, hushed and clear, matching the poster
+   IDEA the challenge leads: big 40 + 2 days, three numbered steps, a day-by-day tracker; the book is only the thing you read for step 1
+   PICTURE the slate challenge card with its 42-dot tracker; a small book thumbnail beside step 1
    COLOUR warm off-white ground, black bands, slate teal titles and buttons; leaf accents teal, amber, lime, red, yellow
    TYPE Archivo Narrow for titles, Figtree for text
-   LAYOUT laptop: white hero, text left and the scene right, black band beneath; phone: title, scene, buttons, then one column */
+   LAYOUT laptop: hero text left, challenge card right; phone: one column, card under the buttons */
 :root{color-scheme:light;--bg:light-dark(#f2eee3,#121314);--card:light-dark(#e8e2d4,#1b1d1f);--ink:light-dark(#141414,#f1f1ef);--soft:light-dark(#55585a,#a9aeb0);--slate:light-dark(#365863,#8db3be);--onslate:light-dark(#f8f5ee,#121314);--tint:light-dark(#e3ebe8,#1f2a2d);--line:light-dark(#d6cebd,#2c2f31);--blk:#0d0d0d;--on:#f4f1ea;--teal:#46a0a3;--amber:#b8640c;--lime:#9cc31a;--red:#b4001e;--yellow:#f2c200}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -40,10 +40,22 @@ nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;align-items:cent
 nav ul a{text-decoration:none;color:var(--soft)}
 nav ul a:hover{color:var(--ink)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
-.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:0;border-bottom:22px solid var(--blk)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
-.hero .copy{padding-bottom:clamp(40px,5vw,72px)}
-.kicker{font-weight:600;color:var(--soft);margin-bottom:14px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.badge{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:7px 16px;font:700 13px/1.3 Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+.lede strong{color:var(--ink)}
+.chal{background:#3b5363;color:#fff;border-radius:22px;padding:clamp(22px,3vw,32px)}
+.chal .ey{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e8e2d2}
+.chal .num{font:700 clamp(88px,11vw,124px)/.95 "Archivo Narrow","Arial Narrow",sans-serif;letter-spacing:-.02em;margin-top:6px}
+.chal .num span{display:block;font-size:32px;line-height:1;margin-top:2px}
+.chal .sub{color:#e8e2d2;margin-top:12px;max-width:22em;font-size:16px;line-height:1.45}
+.chal h3{font-size:20px;margin:24px 0 12px;padding-top:20px;border-top:1px solid #ffffff2e}
+.track{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 16px}
+.track .dots{display:flex;justify-content:space-between}
+.track i{display:block;width:11px;height:11px;border-radius:50%;background:#ffffff40}
+.track i.rf{background:transparent;border:2px solid var(--lime)}
+.track small{display:block;margin-top:6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#cfd6d8}
+.chal .legend{color:#dfe4e5;font-size:13px;margin-top:16px}
+.chal .legend i{border-radius:50%;width:11px;height:11px;background:#ffffff40}
 .hero h1{font-size:clamp(48px,7vw,84px);margin-bottom:22px;color:var(--slate)}
 .lede{font-size:18px;max-width:34em}
 .facts{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:10px}
@@ -51,14 +63,14 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .facts svg{flex:none}
 .facts b{font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
-.scene{display:block;width:auto;height:auto;max-width:100%;max-height:560px;justify-self:center;margin-bottom:0;filter:drop-shadow(0 14px 22px #0003)}
 .how .wrap>p{color:var(--soft);max-width:36em;margin-top:12px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px 28px}
-.step{border-top:4px solid var(--red)}
-.step:nth-child(2){border-top-color:var(--teal)}
-.step:nth-child(3){border-top-color:var(--amber)}
-.step svg{display:block;margin-bottom:18px}
+.step .n{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;font:700 22px "Archivo Narrow","Arial Narrow",sans-serif;margin-bottom:18px}
+.step:nth-child(2) .n{background:var(--teal);color:#141414}
+.step:nth-child(3) .n{background:var(--amber);color:#141414}
+.step .top{display:flex;justify-content:space-between;align-items:flex-start}
+.thumb{width:44px;height:auto;filter:drop-shadow(0 6px 8px #0003)}
 .step h3{margin-bottom:8px}
 .step p{color:var(--soft)}
 .sched{background:var(--card);border-block:1px solid var(--line)}
@@ -139,7 +151,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 @keyframes glow{from{opacity:.5}to{opacity:.85}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 @media(max-width:900px){.sched .top,.faq .wrap{grid-template-columns:minmax(0,1fr)}.pend{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:0}.scene{max-height:360px;justify-self:center}.steps{grid-template-columns:minmax(0,1fr)}.join .wrap{grid-template-columns:minmax(0,1fr)}nav ul .hide{display:none}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.join .wrap{grid-template-columns:minmax(0,1fr)}nav ul .hide{display:none}}
 @media(max-width:600px){.faq dl{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:3.6em repeat(7,minmax(0,1fr));gap:4px}.grid .wk small{display:none}.d span{display:none}.pend{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(42px,12vw,56px)}}
 </style>
 </head>
@@ -159,10 +171,9 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 <header class="band hero" id="top">
   <div class="wrap">
     <div class="copy">
-      <p class="kicker">Purpose Discovery Challenge</p>
+      <p class="badge">Purpose Discovery Challenge · Starts Jan 10</p>
       <h1>Do you want to know the purpose of your life?</h1>
-      <p class="lede">Join others on a 40&nbsp;+&nbsp;2 day journey to discover the purpose of your life, guided by Rick Warren’s <i>The Purpose Driven Life</i>.</p>
-      <p class="lede" style="margin-top:12px">Bring your questions and explore what the Bible says about why we’re here.</p>
+      <p class="lede"><strong>Take the challenge with others</strong> who are longing for meaning, and discover together what the Bible says about why we’re here.</p>
       <ul class="facts">
         <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="4" width="18" height="16" rx="3" fill="none" stroke="var(--slate)" stroke-width="1.8"/><path d="M2 9h18M7 2v4M15 2v4" stroke="var(--slate)" stroke-width="1.8"/></svg><span>Kickoff · <b>Sunday, January 10, 2027, 6 pm PST</b></span></li>
       </ul>
@@ -171,27 +182,34 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
         <a class="link" href="#how">See how it works</a>
       </div>
     </div>
-    <img class="scene" src="book.png" width="596" height="1202" alt="The Purpose Driven Life by Rick Warren, expanded edition">
+    <aside class="chal" aria-label="The challenge">
+      <p class="ey">The challenge</p>
+      <p class="num">40&nbsp;+&nbsp;2<span>days</span></p>
+      <p class="sub">40 days of reading, a day to reflect, and a day to celebrate together.</p>
+      <h3>Can you go the full 42 days?</h3>
+      <div class="track" id="track" aria-hidden="true"></div>
+      <div class="legend"><span><i></i>Reading day</span><span><i class="g"></i>Sunday gathering</span><span><i class="r"></i>Reflect</span></div>
+    </aside>
   </div>
 </header>
 
 <section class="band how" id="how">
   <div class="wrap">
-    <h2>How it works</h2>
+    <h2>How the challenge works</h2>
     <p>Three simple rhythms carry you through the 40&nbsp;+&nbsp;2 day reading period. Share only what you’re comfortable sharing.</p>
     <div class="steps">
       <article class="step">
-        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--tint)"/><path d="M12 20l16-4l16 4v20l-16-4l-16 4z" fill="var(--card)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M28 16v20" stroke="var(--ink)" stroke-width="2"/><path d="M36 17v12l3-2l3 2V18" fill="var(--red)"/></svg>
-        <h3>Read daily</h3>
-        <p>Read one chapter and jot down a thought or question. Three prompts help: What stood out? What question did it raise? How might I put this into practice?</p>
+        <div class="top"><span class="n" aria-hidden="true">1</span><img class="thumb" src="book.png" width="44" height="89" alt="The Purpose Driven Life by Rick Warren"></div>
+        <h3>Read a chapter a day</h3>
+        <p>Read one chapter of Rick Warren’s <i>The Purpose Driven Life</i> and jot down a thought or question. Three prompts help: What stood out? What question did it raise? How might I put this into practice?</p>
       </article>
       <article class="step">
-        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--tint)"/><circle cx="21" cy="22" r="6" fill="var(--ink)"/><circle cx="35" cy="22" r="6" fill="var(--teal)"/><path d="M10 42q0-12 11-12t11 12z" fill="var(--ink)"/><path d="M24 42q0-12 11-12t11 12z" fill="var(--teal)"/></svg>
+        <span class="n" aria-hidden="true">2</span>
         <h3>Weekly accountability partner check-ins (optional)</h3>
         <p>An accountability partner is a fellow participant who encourages you and helps you keep up with the reading. If you opt in, we’ll pair you with a different participant each week for a brief check-in. You can keep it simple: “How’s the reading going?” or “What stood out to you?” Your reflections are yours to share if you choose. We’ll share your preferred name and chosen contact detail only with your assigned partner, with your permission. You can skip partner check-ins and still take part in the study.</p>
       </article>
       <article class="step">
-        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--tint)"/><rect x="12" y="32" width="32" height="5" rx="2.5" fill="var(--ink)"/><circle cx="18" cy="22" r="4.5" fill="var(--ink)"/><circle cx="28" cy="20" r="4.5" fill="var(--amber)"/><circle cx="38" cy="22" r="4.5" fill="var(--ink)"/><path d="M12 32q0-6 6-6t6 6M32 32q0-6 6-6t6 6" fill="var(--ink)"/><path d="M22 32q0-7 6-7t6 7" fill="var(--amber)"/></svg>
+        <span class="n" aria-hidden="true">3</span>
         <h3>Gather on Sundays (Virtual meeting)</h3>
         <p>Meet for about an hour to share reflections, discuss the reading, and talk about how to put it into practice. Each meeting ends with a takeaway for the week ahead.</p>
       </article>
@@ -355,6 +373,18 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     html += "</div>";
   }
   grid.innerHTML = html;
+
+  // Hero tracker: six weeks of seven dots; Sundays in the week's colour, day 41 a ring
+  let t = "";
+  for (let w = 0; w < 6; w++) {
+    t += '<div><div class="dots">';
+    for (let i = 0; i < 7; i++) {
+      const n = w * 7 + i + 1;
+      t += n === 41 ? '<i class="rf"></i>' : i === 6 ? `<i style="background:${leaf[w][0]}"></i>` : "<i></i>";
+    }
+    t += `</div><small>${w === 5 ? "Week 6 · Finish" : "Week " + (w + 1)}</small></div>`;
+  }
+  document.getElementById("track").innerHTML = t;
 
   // Registration dialog
   const dlg = document.getElementById("reg");
