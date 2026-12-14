@@ -124,7 +124,7 @@ dialog::backdrop{background:#0a1029c4}
 .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);font-size:26px;cursor:pointer}
 form{display:grid;gap:18px;margin-top:22px}
 label,legend{font-weight:600;font-size:15px}
-input[type=text],input[type=email],select,textarea{display:block;width:100%;margin-top:6px;font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+input[type=text],input[type=email],input[type=tel],select,textarea{display:block;width:100%;margin-top:6px;font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
 input[aria-invalid=true]{border-color:var(--red)}
 .err{color:var(--red);font-size:14px;font-weight:500;margin-top:4px;min-height:0}
 fieldset{border:0;padding:0;margin:0}
@@ -138,7 +138,8 @@ select{appearance:auto}
 textarea{min-height:96px;resize:vertical;line-height:1.5}
 .hint{font-size:14px;color:var(--soft);margin:4px 0 2px;line-height:1.5}
 #pairmore{display:grid;gap:12px;margin-top:4px}
-#pairmore[hidden]{display:none}
+#pairmore[hidden],#wamore[hidden]{display:none}
+#wamore{margin-top:4px}
 .note{font-size:14px;color:var(--soft);background:var(--card);border-radius:12px;padding:12px 14px;line-height:1.5}
 .done svg{margin-bottom:12px}
 .done p{color:var(--soft);margin-top:10px}
@@ -167,7 +168,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     <ul class="chips" aria-label="At a glance">
       <li>40 + 2 day challenge</li>
       <li>1 short chapter a day</li>
-      <li>All on Zoom</li>
+      <li>Weekly group reviews</li>
     </ul>
     <p class="script">Between lectures, midterms and everything else…</p>
     <h1>Do you want to know the <mark>purpose</mark> of your life?</h1>
@@ -300,6 +301,14 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
             <div><label for="contact">What contact detail can we share with your assigned accountability partners?</label><input type="text" id="contact" name="contact" maxlength="120" placeholder="Email, phone, or messaging app"><div class="err" id="contact-err"></div></div>
           </div>
         </fieldset>
+        <fieldset>
+          <legend>WhatsApp community (optional)</legend>
+          <p class="hint">A WhatsApp group for participants to share encouragement, reminders and thoughts along the way.</p>
+          <label class="opt"><input type="checkbox" id="wa" name="wa"><span>Yes, add me to the WhatsApp community</span></label>
+          <div id="wamore" hidden>
+            <label for="wanum">Your WhatsApp number</label><input type="tel" id="wanum" name="wanum" maxlength="25" autocomplete="tel" inputmode="tel" placeholder="e.g. +1 510 555 0123"><div class="err" id="wanum-err"></div>
+          </div>
+        </fieldset>
         <div>
           <label for="heard">How did you hear about the Purpose Discovery Challenge? <span class="hint">(optional)</span></label>
           <select id="heard" name="heard">
@@ -318,7 +327,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
           <label for="comment">Any comment or question? <span class="hint">(optional)</span></label>
           <textarea id="comment" name="comment" maxlength="500" rows="3"></textarea>
         </div>
-        <p class="note">We use your details only for study updates. If you opt in to accountability partner check-ins, only your assigned partner receives your preferred name and the contact detail you chose; the full list stays with organizers. To stop check-ins or ask for a different partner, write privately to the study inbox. Your partner won’t be told why.</p>
+        <p class="note">We use your details only for study updates. If you join the WhatsApp community, organizers use your number only to add you to the group. If you opt in to accountability partner check-ins, only your assigned partner receives your preferred name and the contact detail you chose; the full list stays with organizers. To stop check-ins or ask for a different partner, write privately to the study inbox. Your partner won’t be told why.</p>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="btn" type="submit" id="send">Join the challenge</button>
         <div class="err" id="send-err" role="alert"></div>
@@ -375,7 +384,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
   const open = () => { if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", ""); document.getElementById("name").focus(); };
   const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); };
   for (const b of document.querySelectorAll("[data-open]")) b.addEventListener("click", () => {
-    if (!doneview.hidden) { doneview.hidden = true; formview.hidden = false; f.reset(); pairmore.hidden = true; heardOther.hidden = true; }
+    if (!doneview.hidden) { doneview.hidden = true; formview.hidden = false; f.reset(); pairmore.hidden = true; waMore.hidden = true; heardOther.hidden = true; }
     open();
   });
   for (const b of document.querySelectorAll("[data-close]")) b.addEventListener("click", close);
@@ -386,6 +395,12 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     pairmore.hidden = !pairBox.checked;
     if (pairBox.checked && !document.getElementById("contact").value) document.getElementById("contact").value = document.getElementById("email").value.trim();
     if (!pairBox.checked) { setErr("share", ""); setErr("contact", ""); }
+  });
+
+  const waBox = document.getElementById("wa"), waMore = document.getElementById("wamore");
+  waBox.addEventListener("change", () => {
+    waMore.hidden = !waBox.checked;
+    if (!waBox.checked) setErr("wanum", "");
   });
 
   const heardSel = document.getElementById("heard"), heardOther = document.getElementById("heardother");
@@ -408,6 +423,8 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     const contact = pair ? document.getElementById("contact").value.trim() : "";
     setErr("share", !pair || share ? "" : "To be paired, please give permission to share your name and contact with your accountability partner, or untick partner check-ins.");
     setErr("contact", !pair || contact ? "" : "Please add a contact detail your partner can use.");
+    const wa = waBox.checked, wanum = wa ? document.getElementById("wanum").value.trim() : "";
+    setErr("wanum", !wa || /^\+?[\d\s().-]{7,}$/.test(wanum) ? "" : "Please add your WhatsApp number, with country code if you’re outside the US.");
     document.getElementById("send-err").textContent = "";
     if (f.querySelector('[aria-invalid="true"]')) {
       f.querySelector('[aria-invalid="true"]')?.focus(); return;
@@ -417,7 +434,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     if (!preview) {
       send.disabled = true; send.textContent = "Sending…";
       try {
-        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name, email, sunday, partner: pair, share_with_partner: share, partner_contact: share ? contact : "", heard: heardSel.value, heard_other: heardSel.value === "Other" ? document.getElementById("heardtext").value.trim() : "", location: document.getElementById("location").value.trim(), comment: document.getElementById("comment").value.trim(), website: document.getElementById("website").value, submitted: new Date().toString() }) });
+        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name, email, sunday, partner: pair, share_with_partner: share, partner_contact: share ? contact : "", whatsapp: wa, whatsapp_number: wanum, heard: heardSel.value, heard_other: heardSel.value === "Other" ? document.getElementById("heardtext").value.trim() : "", location: document.getElementById("location").value.trim(), comment: document.getElementById("comment").value.trim(), website: document.getElementById("website").value, submitted: new Date().toString() }) });
         if (!r.ok) throw new Error(r.status);
         const j = await r.json().catch(() => ({}));
         if (j.ok === false) throw new Error(j.error || "rejected");
