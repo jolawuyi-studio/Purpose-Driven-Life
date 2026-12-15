@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* VOICE friendly and student-facing, matching the Berkeley poster: casual, warm, a little playful
    IDEA a sticky-note challenge: tilted chips, a handwritten aside, the word purpose highlighted, three "1" cards
@@ -34,13 +35,23 @@ a{color:inherit}
 .btn:focus-visible,.link:focus-visible,input:focus-visible,.x:focus-visible,nav a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .link{font-weight:600;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--yellow);transform:scaleX(0);transform-origin:left}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
 .brand{font:800 20px "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;align-items:center}
 nav ul a{text-decoration:none;color:var(--soft)}
 nav ul a:hover{color:var(--ink)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
-.hero{padding-bottom:clamp(20px,3vw,40px)}
+.intro{min-height:calc(100svh - 63px);display:flex;flex-direction:column;justify-content:center;position:relative;padding-bottom:110px}
+.intro .wrap{width:100%}
+.big{font:800 clamp(64px,13vw,190px)/.9 "Inter Tight",Inter,sans-serif;letter-spacing:-.05em;color:var(--ink);margin:10px 0 22px;text-wrap:balance}
+.big span{color:var(--yellow)}
+.when3{font-size:clamp(18px,1.8vw,22px);font-weight:600;color:var(--soft);margin-bottom:28px}
+.cue{position:absolute;left:50%;bottom:28px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--soft);text-decoration:none}
+.cue:hover{color:var(--ink)}
+.cue:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:6px}
+.hero{min-height:calc(100svh - 63px);display:flex;align-items:center;padding-bottom:clamp(40px,6vw,88px)}
+.hero .wrap{width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:12px 16px;list-style:none;margin:0 0 22px;padding:0}
 .chips li{border-radius:999px;padding:7px 18px;font-weight:700;font-size:16px;line-height:1.3}
 .chips li:nth-child(1){background:var(--slate);color:var(--onslate);transform:rotate(-2deg)}
@@ -57,9 +68,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .cta{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
 .how .wrap>p{color:var(--soft);max-width:36em;margin-top:12px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;align-items:start}
-.step{background:var(--yellow);color:var(--navy);border-radius:10px;padding:26px 26px 30px;box-shadow:0 10px 24px #14214d1f;transform:rotate(-1.2deg)}
-.step:nth-child(2){background:var(--blue);transform:rotate(.8deg)}
-.step:nth-child(3){background:var(--peach);transform:rotate(-.5deg)}
+.step{--tilt:-1.2deg;background:var(--yellow);color:var(--navy);border-radius:10px;padding:26px 26px 30px;box-shadow:0 10px 24px #14214d1f;transform:rotate(var(--tilt))}
+.step:nth-child(2){--tilt:.8deg;background:var(--blue)}
+.step:nth-child(3){--tilt:-.5deg;background:var(--peach)}
 .step .top{display:flex;justify-content:space-between;align-items:flex-start}
 .step .n{font:800 72px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em}
 .step h3{font-size:26px;margin:6px 0 8px}
@@ -144,15 +155,44 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 .done svg{margin-bottom:12px}
 .done p{color:var(--soft);margin-top:10px}
 .prev{font-size:14px;border-left:3px solid var(--yellow);padding-left:12px}
+/* Motion: only for people who haven't asked their device to reduce it */
+@media(prefers-reduced-motion:no-preference){
+.js .chips li{animation:drop .6s cubic-bezier(.2,.8,.3,1.2) backwards}
+.js .chips li:nth-child(2){animation-delay:.12s}
+.js .chips li:nth-child(3){animation-delay:.24s}
+.js .intro .big{animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) backwards}
+.js .intro .when3,.js .intro .cta{animation:rise .8s .5s cubic-bezier(.2,.7,.2,1) backwards}
+.js .cue{animation:rise .8s 1s backwards}
+.js .cue svg{animation:bob 1.6s 1.8s ease-in-out infinite}
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js .step{opacity:0;transform:translateY(60px) rotate(calc(var(--tilt) * -4));transition:opacity .6s ease var(--d,0s),transform .8s cubic-bezier(.2,.8,.3,1.15) var(--d,0s)}
+.js .step.in{opacity:1;transform:rotate(var(--tilt))}
+.js .grid .d{opacity:0;transform:scale(.5);transition:opacity .3s ease calc(var(--n,0) * 22ms),transform .4s cubic-bezier(.2,.8,.3,1.4) calc(var(--n,0) * 22ms)}
+.js .grid.in .d{opacity:1;transform:none}
+}
+@keyframes drop{from{opacity:0;translate:0 -24px}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes bob{50%{translate:0 6px}}
+/* Scroll story (GSAP ScrollTrigger): the intro and the question share one pinned screen */
+.gs .journey{position:relative;height:calc(100svh - var(--navh,63px));overflow:hidden}
+.gs .journey>.intro,.gs .journey>.hero{position:absolute;inset:0;min-height:0;padding-top:16px;padding-bottom:16px}
+.gs .journey>.intro{padding-bottom:96px}
+.gs .hero h1{font-size:clamp(40px,min(8vw,10svh),104px)}
+.gs .hero h1 mark{background-repeat:no-repeat}
+.gs .hero h1 .w{display:inline-block}
+.gs .intro .chips li,.gs .intro .big,.gs .intro .when3,.gs .intro .cta,.gs .cue,.gs .cue svg{animation:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 @media(max-width:900px){.sched .top,.faq .wrap{grid-template-columns:minmax(0,1fr)}.pend{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr);max-width:560px}}
-@media(max-width:760px){.join .wrap{grid-template-columns:minmax(0,1fr)}nav ul .hide{display:none}}
+@media(max-width:760px){.intro,.hero{min-height:calc(100svh - 103px)}.join .wrap{grid-template-columns:minmax(0,1fr)}nav ul .hide{display:none}}
 @media(max-width:600px){.faq dl{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:3.6em repeat(7,minmax(0,1fr));gap:4px}.grid .wk small{display:none}.d span{display:none}.pend{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(40px,12.5vw,58px)}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Main">
+  <div class="prog" aria-hidden="true"></div>
   <div class="wrap">
     <a class="brand" href="#top">Purpose Discovery Challenge</a>
     <ul>
@@ -163,13 +203,25 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
   </div>
 </nav>
 
-<header class="band hero" id="top">
+<div class="journey" id="top">
+<header class="band intro">
   <div class="wrap">
     <ul class="chips" aria-label="At a glance">
       <li>40 + 2 day challenge</li>
       <li>1 short chapter a day</li>
       <li>Weekly group reviews</li>
     </ul>
+    <p class="big">Take the challenge<span aria-hidden="true">.</span></p>
+    <p class="when3">40 + 2 days · Kickoff Sunday, January 10 · 6 pm PST</p>
+    <div class="cta">
+      <button class="btn" type="button" data-open>Join the challenge</button>
+    </div>
+  </div>
+  <a class="cue" href="#q">Scroll to start<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v11M4 9l5 5l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
+
+<section class="band hero" id="q">
+  <div class="wrap">
     <p class="script">Between lectures, midterms and everything else…</p>
     <h1>Do you want to know the <mark>purpose</mark> of your life?</h1>
     <p class="lede">Join other students asking the big questions. Read Rick Warren’s <i>The Purpose Driven Life</i> one chapter a day, and talk it through together on Sunday nights.</p>
@@ -181,7 +233,8 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
       <a class="link" href="#how">See how it works</a>
     </div>
   </div>
-</header>
+</section>
+</div>
 
 <section class="band how" id="how">
   <div class="wrap">
@@ -356,6 +409,8 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
   </div>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script>
 {
   // Organizer settings: fill these in before publicity.
@@ -387,6 +442,86 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     html += "</div>";
   }
   grid.innerHTML = html;
+
+  // Scroll effects: reveal sections as they come into view, fill the scroll progress bar
+  grid.querySelectorAll(".d").forEach((el, i) => el.style.setProperty("--n", i));
+  // Split the question into words so they can rise in one by one
+  const q = document.querySelector(".hero h1");
+  let wi = 0;
+  const wordSpan = () => { const sp = document.createElement("span"); sp.className = "w"; sp.style.setProperty("--i", wi++); return sp; };
+  for (const node of [...q.childNodes]) {
+    if (node.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      for (const t of node.textContent.split(/(\s+)/)) {
+        if (!t) continue;
+        if (/^\s+$/.test(t)) frag.append(t); else { const sp = wordSpan(); sp.textContent = t; frag.append(sp); }
+      }
+      node.replaceWith(frag);
+    } else { const sp = wordSpan(); node.replaceWith(sp); sp.append(node); }
+  }
+  q.style.setProperty("--hl-delay", (0.5 + wi * 0.08) + "s");
+
+  const groups = [".how .wrap>h2,.how .wrap>p", ".steps .step", ".sched h2", ".dates li", ".sched .card", ".pend div", ".join .wrap>div", ".faq h2", ".faq dl>div"];
+  const targets = [];
+  for (const g of groups) document.querySelectorAll(g).forEach((el, i) => {
+    if (!el.classList.contains("step")) el.dataset.reveal = "";
+    el.style.setProperty("--d", Math.min(i, 6) * 0.09 + "s");
+    targets.push(el);
+  });
+  targets.push(grid);
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    targets.forEach(el => io.observe(el));
+  } else targets.forEach(el => el.classList.add("in"));
+
+  // Scroll story: pin the first screen and play the intro → question sequence with the scrollbar.
+  // Without GSAP, or with reduced motion, the two sections simply stack.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (window.gsap && window.ScrollTrigger && !calm) {
+    gsap.registerPlugin(ScrollTrigger);
+    const root = document.documentElement, navEl = document.querySelector("nav");
+    const setNav = () => root.style.setProperty("--navh", navEl.offsetHeight + "px");
+    setNav(); addEventListener("resize", setNav);
+    root.classList.add("gs");
+    const hero = document.querySelector(".hero"), intro = document.querySelector(".intro");
+    const words = q.querySelectorAll(".w");
+    gsap.set(hero.querySelector(".script"), { clipPath: "inset(0 100% 0 0)" });
+    gsap.set(words, { opacity: 0, y: 50 });
+    gsap.set(q.querySelector("mark"), { backgroundSize: "0% 100%" });
+    gsap.set(hero.querySelectorAll(".lede,.facts,.cta"), { opacity: 0, y: 30 });
+    // Entrance for the first screen (done here, not in CSS, because pinning moves the section)
+    const chipTilt = [-2, 1.5, 0];
+    gsap.from(intro.querySelectorAll(".chips li"), { opacity: 0, y: -24, rotation: i => chipTilt[i] - 6, duration: 0.6, stagger: 0.12, ease: "back.out(1.6)", clearProps: "opacity,y,rotation,transform" });
+    gsap.from(intro.querySelector(".big"), { opacity: 0, y: 40, duration: 0.9, delay: 0.2, ease: "power3.out", clearProps: "opacity,y,transform" });
+    gsap.from(intro.querySelectorAll(".when3,.cta"), { opacity: 0, y: 24, duration: 0.8, delay: 0.5, stagger: 0.1, ease: "power3.out", clearProps: "opacity,y,transform" });
+    gsap.from(intro.querySelector(".cue"), { opacity: 0, duration: 0.8, delay: 1, clearProps: "opacity" });
+    gsap.to(intro.querySelector(".cue svg"), { y: 6, duration: 0.8, delay: 1.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
+
+    const tl = gsap.timeline({
+      defaults: { ease: "power2.out" },
+      scrollTrigger: { trigger: ".journey", start: () => "top " + navEl.offsetHeight, end: "+=320%", pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true }
+    });
+    tl.to(intro.querySelector(".cue"), { opacity: 0, duration: 0.3 }, 0)
+      .to(intro.querySelector(".wrap"), { y: -120, scale: 0.92, opacity: 0, duration: 1, ease: "power1.in" }, 0)
+      .to(hero.querySelector(".script"), { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "none" }, 0.8)
+      .to(words, { opacity: 1, y: 0, duration: 0.5, stagger: 0.18 }, 1.1)
+      .to(q.querySelector("mark"), { backgroundSize: "100% 100%", duration: 0.6, ease: "none" }, ">-0.1")
+      .to(hero.querySelectorAll(".lede,.facts,.cta"), { opacity: 1, y: 0, duration: 0.6, stagger: 0.2 }, ">")
+      .to({}, { duration: 0.6 });
+    window.__story = tl;
+    // "Scroll to start" jumps to the point where the question is fully shown
+    intro.querySelector(".cue").addEventListener("click", e => {
+      e.preventDefault();
+      const st = tl.scrollTrigger;
+      scrollTo({ top: st.start + (st.end - st.start) * 0.62, behavior: "smooth" });
+    });
+    addEventListener("load", () => ScrollTrigger.refresh());
+  }
+  const prog = document.querySelector(".prog");
+  let ticking = false;
+  const setProg = () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? Math.min(scrollY / h, 1) : 0})`; ticking = false; };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(setProg); } }, { passive: true });
+  setProg();
 
 
   // Registration dialog
