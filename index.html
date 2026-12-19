@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Purpose Discovery Challenge</title>
-<meta name="description" content="Do you want to know the purpose of your life? Join a 40 + 2 day journey in Berkeley, guided by Rick Warren’s The Purpose Driven Life, exploring what the Bible says about why we’re here.">
+<meta name="description" content="What is the purpose of my life? Take the challenge: read The Purpose Driven Life by Rick Warren, together, for 40 + 2 days. One short chapter a day, and Sundays on Zoom. Kickoff January 10, 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 /* VOICE friendly and student-facing, matching the Berkeley poster: casual, warm, a little playful
-   IDEA a sticky-note challenge: tilted chips, a handwritten aside, the word purpose highlighted, three "1" cards
-   PICTURE the three pastel cards; the 40 + 2 day reading card in the schedule; the book only as a thumbnail on card 1
+   IDEA the question first, then the challenge: read this book, together, for 40 + 2 days. Three cards: read it, read it together, stay at it
+   PICTURE the three pastel cards; the 40 + 2 day reading card in the schedule; the book large beside both the question and the challenge
    COLOUR warm cream ground, deep navy ink and bands, highlighter yellow, soft blue, peach, orange-red script
    TYPE Inter Tight heavy for titles, Inter for text, Caveat Brush for the handwritten line
    LAYOUT laptop: hero in one wide column, cards in a row of three; phone: one column */
@@ -44,8 +44,7 @@ nav ul a:hover{color:var(--ink)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .intro{min-height:calc(100svh - 63px);display:flex;flex-direction:column;justify-content:center;position:relative;padding-bottom:110px}
 .intro .wrap{width:100%}
-.big{font:800 clamp(64px,13vw,190px)/.9 "Inter Tight",Inter,sans-serif;letter-spacing:-.05em;color:var(--ink);margin:10px 0 22px;text-wrap:balance}
-.big span{color:var(--yellow)}
+.big{font:800 clamp(44px,min(8vw,13svh),116px)/.98 "Inter Tight",Inter,sans-serif;letter-spacing:-.05em;color:var(--ink);margin:10px 0 22px;text-wrap:balance}
 .when3{font-size:clamp(18px,1.8vw,22px);font-weight:600;color:var(--soft);margin-bottom:28px}
 .cue{position:absolute;left:50%;bottom:28px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--soft);text-decoration:none}
 .cue:hover{color:var(--ink)}
@@ -58,29 +57,29 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .chips li:nth-child(2){background:var(--yellow);color:var(--navy);transform:rotate(1.5deg)}
 .chips li:nth-child(3){border:2px solid var(--ink)}
 .script{font:400 clamp(26px,3.4vw,40px)/1.15 "Caveat Brush",cursive;color:var(--script);transform:rotate(-1.5deg);transform-origin:left;margin-bottom:14px}
-.hero h1{font-size:clamp(46px,8vw,104px);margin-bottom:26px;color:var(--ink);max-width:13em}
-.hero h1 mark{color:inherit;background:linear-gradient(transparent 50%,var(--hl) 50% 90%,transparent 90%);padding:0 .04em}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center}
+.cover{order:2;height:min(68svh,600px);width:auto;filter:drop-shadow(0 20px 26px #14214d47)}
+.pledge{font-size:clamp(40px,6vw,84px);margin-bottom:24px}
+.pledge>*,.pledge .w{display:block}
+.pledge .w>span{display:block}
+.lede b{color:var(--ink)}
+.lede.open{font-size:17px;margin:14px 0 26px}
+.big mark,.pledge mark{color:inherit;background:linear-gradient(transparent 50%,var(--hl) 50% 90%,transparent 90%);padding:0 .04em}
 .lede{font-size:clamp(18px,1.6vw,21px);max-width:36em;color:var(--soft)}
-.facts{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:10px}
-.facts li{display:flex;gap:12px;align-items:center}
-.facts svg{flex:none}
-.facts b{font-weight:700}
 .cta{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
 .how .wrap>p{color:var(--soft);max-width:36em;margin-top:12px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;align-items:start}
 .step{--tilt:-1.2deg;background:var(--yellow);color:var(--navy);border-radius:10px;padding:26px 26px 30px;box-shadow:0 10px 24px #14214d1f;transform:rotate(var(--tilt))}
 .step:nth-child(2){--tilt:.8deg;background:var(--blue)}
 .step:nth-child(3){--tilt:-.5deg;background:var(--peach)}
-.step .top{display:flex;justify-content:space-between;align-items:flex-start}
-.step .n{font:800 72px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em}
-.step h3{font-size:26px;margin:6px 0 8px}
+.step h3{font-size:32px;font-weight:800;margin:0 0 10px}
+.step .get{margin-top:14px;padding-top:12px;border-top:1.5px solid #14214d40;color:var(--navy)}
 .step .tag{font-weight:600;margin-bottom:12px}
 .step p{color:#2b3866;font-size:15px;line-height:1.55}
-.thumb{width:44px;height:auto;filter:drop-shadow(0 6px 8px #0003)}
 .sched{background:var(--card);border-block:1px solid var(--line)}
 .sched .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
 .dates{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}
-.dates li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.dates li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .dates li:last-child{border-bottom:1px solid var(--line)}
 .when{font:600 15px/1.25 Inter,sans-serif;color:var(--soft);white-space:nowrap}
 .when big{display:block;font:800 36px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:var(--ink)}
@@ -99,8 +98,6 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .d.sun span{color:inherit;opacity:.8}
 .d.dk{color:#14214d}
 .d.off{background:transparent;border:1px dashed #ffffff2e}
-.d.rest{background:transparent;border:2px solid var(--yellow)}
-.legend i.r{background:transparent;border:2px solid var(--yellow)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:#c9cfe2}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:7px;background:#ffffff1f}
 .legend i.g{width:40px;background:linear-gradient(90deg,var(--yellow) 25%,var(--blue) 25% 50%,var(--peach) 50% 75%,#e8673f 75%)}
@@ -118,6 +115,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .join .when2{color:#fff;font-weight:700;margin-top:14px}
 .join .when2 span{font-weight:400;color:#c9cfe2}
 .join p{color:#c9cfe2;margin-top:10px;max-width:36em}
+.join .script{color:var(--yellow);margin:18px 0 0;font-size:28px}
 .join .side{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .join .side small{color:#aab2cc;font-size:14px}
 .faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}
@@ -179,14 +177,16 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 .gs .journey{position:relative;height:calc(100svh - var(--navh,63px));overflow:hidden}
 .gs .journey>.intro,.gs .journey>.hero{position:absolute;inset:0;min-height:0;padding-top:16px;padding-bottom:16px}
 .gs .journey>.intro{padding-bottom:96px}
-.gs .hero h1{font-size:clamp(40px,min(8vw,10svh),104px)}
-.gs .hero h1 mark{background-repeat:no-repeat}
-.gs .hero h1 .w{display:inline-block}
+.gs .pledge{font-size:clamp(32px,min(6vw,10svh),84px)}
+.gs .pledge mark{background-repeat:no-repeat}
+/* the challenge lies on top of the question: let clicks through to the question until its own buttons show */
+.gs .journey>.hero{pointer-events:none}
+.gs .journey>.hero .cta{pointer-events:auto}
 .gs .intro .chips li,.gs .intro .big,.gs .intro .when3,.gs .intro .cta,.gs .cue,.gs .cue svg{animation:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 @media(max-width:900px){.sched .top,.faq .wrap{grid-template-columns:minmax(0,1fr)}.pend{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr);max-width:560px}}
 @media(max-width:760px){.intro,.hero{min-height:calc(100svh - 103px)}.join .wrap{grid-template-columns:minmax(0,1fr)}nav ul .hide{display:none}}
-@media(max-width:600px){.faq dl{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:3.6em repeat(7,minmax(0,1fr));gap:4px}.grid .wk small{display:none}.d span{display:none}.pend{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(40px,12.5vw,58px)}}
+@media(max-width:600px){.faq dl{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:3.6em repeat(7,minmax(0,1fr));gap:4px}.grid .wk small{display:none}.d span{display:none}.pend{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:10px;flex-wrap:nowrap}.brand{font-size:17px;line-height:1.1}nav .btn{white-space:nowrap}nav ul{flex:none}nav .btn{padding:0 13px;font-size:14px}.duo{display:block}.duo .cover{float:right;height:auto;width:27vw;margin:0 0 10px 12px}.big{font-size:clamp(34px,11.4vw,54px)}.pledge,.gs .pledge{font-size:clamp(25px,8.3vw,40px)}.intro .chips li{font-size:14px;padding:6px 13px}.lede{clear:both}}
 </style>
 </head>
 <body>
@@ -198,39 +198,43 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     <ul>
       <li class="hide"><a href="#how">How it works</a></li>
       <li class="hide"><a href="#schedule">Schedule</a></li>
-      <li><button class="btn" type="button" data-open>Join the challenge</button></li>
+      <li><button class="btn" type="button" data-open>Take the challenge</button></li>
     </ul>
   </div>
 </nav>
 
 <div class="journey" id="top">
 <header class="band intro">
-  <div class="wrap">
+  <div class="wrap duo">
+    <img class="cover" src="book.png" width="596" height="1202" alt="The Purpose Driven Life by Rick Warren">
+    <div>
     <ul class="chips" aria-label="At a glance">
-      <li>40 + 2 day challenge</li>
+      <li>40 + 2 day reading challenge</li>
       <li>1 short chapter a day</li>
-      <li>Weekly group reviews</li>
+      <li>Sundays on Zoom</li>
     </ul>
-    <p class="big">Take the challenge<span aria-hidden="true">.</span></p>
-    <p class="when3">40 + 2 days · Kickoff Sunday, January 10 · 6 pm PST</p>
+    <h1 class="big">What is the <mark>purpose</mark> of my life?</h1>
+    <p class="when3">Read one book with us and find your own answer.<br>Kickoff: Sunday, January 10, 6 pm PST</p>
     <div class="cta">
-      <button class="btn" type="button" data-open>Join the challenge</button>
+      <button class="btn" type="button" data-open>Take the challenge</button>
+    </div>
     </div>
   </div>
   <a class="cue" href="#q">Scroll to start<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v11M4 9l5 5l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
 
 <section class="band hero" id="q">
-  <div class="wrap">
-    <p class="script">Between lectures, midterms and everything else…</p>
-    <h1>Do you want to know the <mark>purpose</mark> of your life?</h1>
-    <p class="lede">Join other students asking the big questions. Read Rick Warren’s <i>The Purpose Driven Life</i> one chapter a day, and talk it through together on Sunday nights.</p>
-    <ul class="facts">
-      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 9h18M7 2v4M15 2v4" stroke="currentColor" stroke-width="1.8"/></svg><span>Kickoff · <b>Sunday, January 10, 2027, 6 pm PST</b> · Runs Jan 11 – Feb 21</span></li>
-    </ul>
+  <div class="wrap duo">
+    <img class="cover" src="book.png" width="596" height="1202" alt="">
+    <div>
+    <p class="script">The challenge:</p>
+    <h2 class="pledge"><span>Read this book.</span> <mark>Together.</mark> <span>For 40 + 2 days.</span></h2>
+    <p class="lede"><b>The Purpose Driven Life</b> by Rick Warren. One short chapter a day, talked through every Sunday, to help you find your own answer.</p>
+    <p class="lede open"><b>A book that explores the question from a biblical perspective, open to every view.</b> Bring your doubts, your questions, and your own take. Just read and show up.</p>
     <div class="cta">
       <button class="btn" type="button" data-open>Take the challenge</button>
       <a class="link" href="#how">See how it works</a>
+    </div>
     </div>
   </div>
 </section>
@@ -239,25 +243,23 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 <section class="band how" id="how">
   <div class="wrap">
     <h2>How the challenge works</h2>
-    <p>Three simple rhythms carry you through the 40&nbsp;+&nbsp;2 day reading period. Share only what you’re comfortable sharing.</p>
+    <p>Starting is easy. The challenge is to keep going for all 40&nbsp;+&nbsp;2 days, and you won’t be doing it alone.</p>
     <div class="steps">
       <article class="step">
-        <div class="top"><span class="n">1</span><img class="thumb" src="book.png" width="44" height="89" alt="The Purpose Driven Life by Rick Warren"></div>
-        <h3>chapter a day</h3>
-        <p class="tag">Short enough for the bus ride to campus.</p>
-        <p>Read one chapter of Rick Warren’s <i>The Purpose Driven Life</i> and jot down a thought or question. Three prompts help: What stood out? What question did it raise? How might I put this into practice?</p>
+        <h3>Read it</h3>
+        <p class="tag">One short chapter a day. Fits in the bus ride to campus.</p>
+        <p>Jot down a thought or question as you go. Three prompts help: What stood out? What question did it raise? How might I put this into practice?</p>
+        <p class="get"><b>Need the book?</b> Get it on Amazon. We’ll email you the details when you sign up.</p>
       </article>
       <article class="step">
-        <span class="n">1</span>
-        <h3>accountability partner a week</h3>
-        <p class="tag">Optional. Someone new to keep you going.</p>
-        <p>An accountability partner is a fellow participant who encourages you and helps you keep up with the reading. If you opt in, we’ll pair you with a different participant each week for a brief check-in. You can keep it simple: “How’s the reading going?” or “What stood out to you?” Your reflections are yours to share if you choose. We’ll share your preferred name and chosen contact detail only with your assigned partner, with your permission. You can skip partner check-ins and still take part in the study.</p>
+        <h3>Read it together</h3>
+        <p class="tag">Sundays, 6 pm PST on Zoom, for about an hour.</p>
+        <p>Share what stood out, ask anything, and hear how others see it. Share only what you’re comfortable sharing. Each hangout ends with a takeaway for the week ahead.</p>
       </article>
       <article class="step">
-        <span class="n">1</span>
-        <h3>Zoom hangout on Sundays</h3>
-        <p class="tag">6 pm PST, about an hour. Come as you are.</p>
-        <p>Share reflections, talk through the reading, and how to put it into practice. Each hangout ends with a takeaway for the week ahead.</p>
+        <h3>Stay at it</h3>
+        <p class="tag">All 40 + 2 days. Want backup? Get a weekly accountability partner.</p>
+        <p>If you opt in, we’ll pair you with a different participant each week for a brief check-in, as simple as “How’s the reading going?” Your contact detail goes only to your assigned partner, with your permission. Prefer to go without? You can still take part in everything else.</p>
       </article>
     </div>
   </div>
@@ -270,24 +272,22 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
         <h2>The 40&nbsp;+&nbsp;2 day schedule</h2>
         <ul class="dates">
           <li><div class="when">Jan<big>10</big></div><div><h3>Kickoff</h3><p>Sunday, January 10, 2027, 6 pm PST · Introductions, and first accountability partner pairings for those who opted in, on Zoom.</p></div></li>
-          <li><div class="when">Jan 11 –<big>Feb 19</big></div><div><h3>Daily reading</h3><p>One chapter a day for 40 days, with an optional accountability partner each week.</p></div></li>
-          <li><div class="when">Jan 17 –<big>Feb 14</big></div><div><h3>Sunday discussions</h3><p>Every Sunday at 6 pm PST on Zoom · Reflect on the week’s reading together.</p></div></li>
-          <li><div class="when">Feb<big>20</big></div><div><h3>Reflection day</h3><p>Day 41 · Saturday · Look back over your notes and prepare what you’ll share.</p></div></li>
-          <li><div class="when">Feb<big>21</big></div><div><h3>Closing gathering</h3><p>Day 42 · Sunday, 6 pm PST · Share takeaways and name one commitment to carry forward.</p></div></li>
+          <li><div class="when">Jan 11 –<big>Feb 21</big></div><div><h3>Daily reading</h3><p>One chapter a day for all 40 + 2 days, with an optional accountability partner each week.</p></div></li>
+          <li><div class="when">Jan 17 –<big>Feb 21</big></div><div><h3>Sunday discussions</h3><p>Every Sunday at 6 pm PST on Zoom · Talk through the week’s reading together. On the last one, February 21, share what you’re taking with you.</p></div></li>
         </ul>
       </div>
       <div class="card" aria-labelledby="gridtitle">
         <h3 id="gridtitle">Your 40&nbsp;+&nbsp;2 day reading card</h3>
-        <p>Each row is one week. Days 1–40 are reading days, day 41 is for reflection, and day 42 is the closing gathering.</p>
+        <p>Each row is one week and each box is one chapter. The colored boxes are Sundays, when we meet on Zoom.</p>
         <div class="grid" id="grid" role="table" aria-label="40 + 2 day reading calendar"></div>
-        <div class="legend"><span><i></i>Reading day</span><span><i class="g"></i>Sunday gathering</span><span><i class="r"></i>Reflection day</span></div>
+        <div class="legend"><span><i></i>Reading day</span><span><i class="g"></i>Sunday: reading + Zoom</span></div>
       </div>
     </div>
     <div class="pend" aria-label="Details being confirmed">
       <div><b>Sunday time</b><p>6 pm PST (Pacific Time). About 60 minutes each week.</p></div>
       <div><b>Venue</b><p>Virtual, on Zoom. The meeting link will be in your confirmation email.</p></div>
-      <div><b>The book</b><p>How to get a copy will be in your confirmation email.</p></div>
-      <div><b>Who can join</b><p>Anyone who wants to explore what the Bible says about the purpose of life.</p></div>
+      <div><b>The book</b><p>Get it on Amazon. We’ll email you the details when you sign up.</p></div>
+      <div><b>Who can join</b><p>Anyone asking the question. The book explores it from a biblical perspective, open to every view.</p></div>
     </div>
   </div>
 </section>
@@ -297,11 +297,12 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     <div>
       <h2>Take the challenge <span aria-hidden="true">→</span></h2>
       <p class="when2">Kickoff Sun, Jan 10, 6 pm PST <span>· Runs Jan 11 – Feb 21</span></p>
-      <p>Bring a friend. Open to anyone curious about faith and purpose. Joining takes a minute: your preferred name, email, whether you can make Sundays, and whether you’d like a weekly accountability partner.</p>
+      <p class="script">Bring a friend, finish together.</p>
+      <p>Joining takes a minute: your preferred name, email, whether you can make Sundays, and whether you’d like a weekly accountability partner.</p>
     </div>
     <div class="side">
       <button class="btn lt" type="button" data-open>Join the challenge</button>
-      <small>You’ll get a confirmation with book details and the Zoom link.</small>
+      <small>We’ll email you the book details and the Zoom link.</small>
     </div>
   </div>
 </section>
@@ -310,11 +311,12 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
   <div class="wrap">
     <h2>Good to know</h2>
     <dl>
+      <div><dt>How do I get the book?</dt><dd>Get <i>The Purpose Driven Life</i> by Rick Warren on Amazon. Choose the expanded edition, so you have all 40 + 2 chapters. We’ll email you the details when you sign up. Order early so it arrives before daily reading starts on January 11.</dd></div>
       <div><dt>Why this book?</dt><dd><i>The Purpose Driven Life</i> was written to be read as a 40-day journey, one short chapter a day. It explores five purposes the Bible gives for our lives: worship, fellowship, growing in faith, serving others and sharing our faith. Each chapter ends with a point to ponder, a verse to remember and a question to consider, which makes it easy to read on your own and talk about together.</dd></div>
       <div><dt>Who is the author?</dt><dd>Rick Warren is a pastor and author who founded Saddleback Church in Southern California in 1980 and led it for over 40 years. <i>The Purpose Driven Life</i>, first published in 2002, has sold tens of millions of copies and been translated into many languages.</dd></div>
-      <div><dt>Why 40 days?</dt><dd>In the Bible, 40 days often marks a season of preparation and change: Moses spent 40 days on Mount Sinai, and Jesus spent 40 days in the wilderness before beginning his ministry. The book follows that pattern with one chapter a day for 40 days. We add a day to reflect and a day to celebrate together, which makes it 40 + 2.</dd></div>
+      <div><dt>Why 40 + 2 days?</dt><dd>In the Bible, 40 days often marks a season of preparation and change: Moses spent 40 days on Mount Sinai, and Jesus spent 40 days in the wilderness before beginning his ministry. The book follows that pattern with a 40-day journey, and the expanded edition adds two more chapters. We read those too, one a day, which makes it 40 + 2.</dd></div>
       <div><dt>Why an accountability partner?</dt><dd>New habits are easier to keep with someone alongside you. A short weekly check-in helps you keep up with the reading, gives you someone to talk ideas through with, and helps you get to know other participants. As Ecclesiastes 4:9–10 puts it, “Two are better than one… If either of them falls down, one can help the other up.” It’s optional.</dd></div>
-      <div><dt>Is this a Christian study?</dt><dd>Yes. We read a Christian book and the Scripture it references, and Sunday gatherings open with prayer. Everyone curious about faith and purpose is welcome.</dd></div>
+      <div><dt>Is this a Christian study?</dt><dd>Yes. We read a Christian book and the Scripture it references, and Sunday gatherings open with prayer. It’s open to every view. Bring your doubts, your questions, and your own take. Just read and show up.</dd></div>
       <div><dt>How much time does it take?</dt><dd>One short chapter a day and about an hour on Sundays, plus a brief weekly check-in with an accountability partner if you opt in.</dd></div>
       <div><dt>What if I fall behind?</dt><dd>Catch up at your own pace and keep coming on Sundays. If you opted in, your accountability partner can help you get back on track.</dd></div>
       <div><dt>Do I need an accountability partner?</dt><dd>No. Accountability partner check-ins are optional, and you can still take part in the whole study without one. You can opt out or ask for a different partner anytime by writing privately to the study inbox.</dd></div>
@@ -401,7 +403,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     <div id="doneview" class="done" hidden>
       <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--tint)"/><path d="M17 29l7 7l15-16" stroke="var(--teal)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2 tabindex="-1" id="donetitle">You’re in, <span id="who"></span></h2>
-      <p>Watch your inbox for a confirmation with how to get the book, what to expect at the kickoff on Sunday, January 10, 2027, and, if you opted in, how your first accountability partner pairing will arrive.</p>
+      <p>Watch your inbox for a confirmation with details for getting the book on Amazon, what to expect at the kickoff on Sunday, January 10, 2027, and, if you opted in, how your first accountability partner pairing will arrive.</p>
       <p>Questions? Write to the study inbox: <b class="mail"><a href="mailto:hello@purposechallenge.net">hello@purposechallenge.net</a></b></p>
       <p class="prev" id="prevnote" hidden>Preview: no registration service is connected yet, so this entry was not sent anywhere.</p>
       <p style="margin-top:20px"><button class="btn" type="button" data-close>Done</button></p>
@@ -428,16 +430,13 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
   const leaf = [["var(--yellow)",1],["var(--blue)",1],["var(--peach)",1],["#e8673f",1],["var(--yellow)",1],["var(--blue)",1]];
   let html = '<div role="row" style="display:contents"><div></div>' + ["M","T","W","T","F","S","S"].map(d => `<div class="h" role="columnheader">${d}</div>`).join("") + "</div>";
   for (let w = 0; w < 6; w++) {
-    const first = w * 7 + 1, last = Math.min(w * 7 + 7, 40);
     html += `<div role="row" style="display:contents"><div class="wk" role="rowheader">Week ${w + 1}</div>`;
     for (let i = 0; i < 7; i++) {
       const n = w * 7 + i + 1;
       const dt = new Date(start); dt.setDate(start.getDate() + n - 1);
       const lbl = mon[dt.getMonth()] + " " + dt.getDate();
       const sun = i === 6;
-      if (n <= 40) html += `<div class="d${sun ? " sun" + (leaf[w][1] ? " dk" : "") : ""}"${sun ? ` style="background:${leaf[w][0]}"` : ""} role="cell" title="Day ${n} · ${lbl}${sun ? " · Sunday gathering" : ""}" aria-label="Day ${n}, ${lbl}${sun ? ", Sunday gathering" : ""}">${n}<span>${lbl}</span></div>`;
-      else if (sun) html += `<div class="d sun dk" style="background:${leaf[w][0]}" role="cell" title="Day ${n} · ${lbl} · Closing gathering" aria-label="Day ${n}, ${lbl}, closing gathering">${n}<span>${lbl}</span></div>`;
-      else html += `<div class="d rest" role="cell" title="Day ${n} · ${lbl} · Reflection day" aria-label="Day ${n}, ${lbl}, reflection day">${n}<span>${lbl}</span></div>`;
+      html += `<div class="d${sun ? " sun" + (leaf[w][1] ? " dk" : "") : ""}"${sun ? ` style="background:${leaf[w][0]}"` : ""} role="cell" title="Day ${n} · ${lbl}${sun ? " · Sunday gathering" : ""}" aria-label="Day ${n}, ${lbl}${sun ? ", Sunday gathering" : ""}">${n}<span>${lbl}</span></div>`;
     }
     html += "</div>";
   }
@@ -445,8 +444,8 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 
   // Scroll effects: reveal sections as they come into view, fill the scroll progress bar
   grid.querySelectorAll(".d").forEach((el, i) => el.style.setProperty("--n", i));
-  // Split the question into words so they can rise in one by one
-  const q = document.querySelector(".hero h1");
+  // Wrap each line of the challenge so they can rise in one by one
+  const q = document.querySelector(".pledge");
   let wi = 0;
   const wordSpan = () => { const sp = document.createElement("span"); sp.className = "w"; sp.style.setProperty("--i", wi++); return sp; };
   for (const node of [...q.childNodes]) {
@@ -474,7 +473,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     targets.forEach(el => io.observe(el));
   } else targets.forEach(el => el.classList.add("in"));
 
-  // Scroll story: pin the first screen and play the intro → question sequence with the scrollbar.
+  // Scroll story: pin the first screen and play the question → challenge sequence with the scrollbar.
   // Without GSAP, or with reduced motion, the two sections simply stack.
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (window.gsap && window.ScrollTrigger && !calm) {
@@ -488,7 +487,8 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     gsap.set(hero.querySelector(".script"), { clipPath: "inset(0 100% 0 0)" });
     gsap.set(words, { opacity: 0, y: 50 });
     gsap.set(q.querySelector("mark"), { backgroundSize: "0% 100%" });
-    gsap.set(hero.querySelectorAll(".lede,.facts,.cta"), { opacity: 0, y: 30 });
+    gsap.set(hero.querySelectorAll(".lede,.cta"), { autoAlpha: 0, y: 30 });
+    gsap.set(hero.querySelector(".cover"), { autoAlpha: 0, x: 80, rotation: 6 });
     // Entrance for the first screen (done here, not in CSS, because pinning moves the section)
     const chipTilt = [-2, 1.5, 0];
     gsap.from(intro.querySelectorAll(".chips li"), { opacity: 0, y: -24, rotation: i => chipTilt[i] - 6, duration: 0.6, stagger: 0.12, ease: "back.out(1.6)", clearProps: "opacity,y,rotation,transform" });
@@ -502,18 +502,19 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
       scrollTrigger: { trigger: ".journey", start: () => "top " + navEl.offsetHeight, end: "+=320%", pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true }
     });
     tl.to(intro.querySelector(".cue"), { opacity: 0, duration: 0.3 }, 0)
-      .to(intro.querySelector(".wrap"), { y: -120, scale: 0.92, opacity: 0, duration: 1, ease: "power1.in" }, 0)
+      .to(intro.querySelector(".wrap"), { y: -120, scale: 0.92, autoAlpha: 0, duration: 1, ease: "power1.in" }, 0)
       .to(hero.querySelector(".script"), { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "none" }, 0.8)
+      .to(hero.querySelector(".cover"), { autoAlpha: 1, x: 0, rotation: 0, duration: 0.8 }, 1.1)
       .to(words, { opacity: 1, y: 0, duration: 0.5, stagger: 0.18 }, 1.1)
       .to(q.querySelector("mark"), { backgroundSize: "100% 100%", duration: 0.6, ease: "none" }, ">-0.1")
-      .to(hero.querySelectorAll(".lede,.facts,.cta"), { opacity: 1, y: 0, duration: 0.6, stagger: 0.2 }, ">")
+      .to(hero.querySelectorAll(".lede,.cta"), { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.2 }, ">")
       .to({}, { duration: 0.6 });
     window.__story = tl;
-    // "Scroll to start" jumps to the point where the question is fully shown
+    // "Scroll to start" jumps to the point where the challenge is fully shown
     intro.querySelector(".cue").addEventListener("click", e => {
       e.preventDefault();
       const st = tl.scrollTrigger;
-      scrollTo({ top: st.start + (st.end - st.start) * 0.62, behavior: "smooth" });
+      scrollTo({ top: st.start + (st.end - st.start) * 0.95, behavior: "smooth" });
     });
     addEventListener("load", () => ScrollTrigger.refresh());
   }
